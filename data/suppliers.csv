@@ -1,0 +1,11 @@
+item,supplier,price_per_unit,delivery_days,rating
+1,Supplier A,50,2,4.5
+2,Supplier B,45,4,4.2
+3,Supplier C,60,3,4.7
+4,Supplier A,40,2,4.5
+5,Supplier B,55,5,4.2
+6,Supplier C,48,3,4.7
+7,Supplier A,52,2,4.5
+8,Supplier B,46,4,4.2
+9,Supplier C,58,3,4.7
+10,Supplier A,42,2,4.5
