@@ -16,7 +16,6 @@ import { ProcurementPage } from './pages/ProcurementPage';
 import { PurchaseOrdersPage } from './pages/PurchaseOrdersPage';
 import { SimulatorPage } from './pages/SimulatorPage';
 import { MySuppliersPage } from './pages/MySuppliersPage';
-import { SupplierDiscoveryPage } from './pages/SupplierDiscoveryPage';
 import { SupplierComparisonPage } from './pages/SupplierComparisonPage';
 import { RFQPage } from './pages/RFQPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
@@ -111,8 +110,6 @@ function MainApp() {
         return <SimulatorPage />;
       case 'suppliers':
         return <MySuppliersPage />;
-      case 'supplier-discovery':
-        return <SupplierDiscoveryPage onNavigate={setActiveTab} />;
       case 'supplier-compare':
         return <SupplierComparisonPage onNavigate={setActiveTab} />;
       case 'rfq':

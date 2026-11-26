@@ -10,7 +10,7 @@ from backend.app.models import Business, Product, Supplier
 # Import routers
 from backend.app.routers import (
     auth, businesses, products, inventory, sales, forecasts,
-    procurement, suppliers, supplier_discovery, rfq, quotations,
+    procurement, suppliers, rfq, quotations,
     purchase_orders, simulator, analytics, notifications, demo
 )
 
@@ -41,7 +41,6 @@ app.include_router(sales.router)
 app.include_router(forecasts.router)
 app.include_router(procurement.router)
 app.include_router(suppliers.router)
-app.include_router(supplier_discovery.router)
 app.include_router(rfq.router)
 app.include_router(quotations.router)
 app.include_router(purchase_orders.router)

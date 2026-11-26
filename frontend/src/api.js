@@ -96,11 +96,6 @@ export const suppliersAPI = {
   compare: (productId, weights) => api.get(`/api/suppliers/compare/${productId}`, { params: weights }),
 };
 
-export const discoveryAPI = {
-  search: (params) => api.get('/api/supplier-discovery/search', { params }),
-  addToSuppliers: (data) => api.post('/api/supplier-discovery/add-to-suppliers', data),
-};
-
 export const rfqAPI = {
   getAll: (params) => api.get('/api/rfq', { params }),
   getById: (id) => api.get(`/api/rfq/${id}`),

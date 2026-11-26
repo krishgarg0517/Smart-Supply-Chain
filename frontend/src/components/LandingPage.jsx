@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  Cpu, ArrowRight, ShieldCheck, TrendingUp, Boxes, Compass,
+  Cpu, ArrowRight, ShieldCheck, TrendingUp, Boxes, Scale,
   Layers, CheckCircle2, Sliders, ShoppingBag, BarChart3, Building
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -249,9 +249,9 @@ export const LandingPage = () => {
               desc: 'Strict multi-tenant tenant isolation. Every sale decrements inventory; PO goods receipts increment stock; complete immutable transaction ledger.'
             },
             {
-              icon: Compass,
-              title: 'Google Places Supplier Discovery',
-              desc: 'Locate verified regional wholesalers and manufacturers by product category, radius, and city. Inspect ratings, reviews, and add to directory with duplicate prevention.'
+              icon: Scale,
+              title: 'Supplier Intelligence & Comparison',
+              desc: 'Evaluate and rank suppliers by customizable weights across price, lead time, and reliability rating with composite scoring and quotation matrices.'
             },
             {
               icon: Sliders,

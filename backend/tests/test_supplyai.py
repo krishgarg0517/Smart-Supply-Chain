@@ -185,21 +185,7 @@ def test_auth_and_business_workflow():
     assert sim_data["is_simulation"] is True
     assert sim_data["current_stock"] == 26 # Live stock unchanged
 
-    # 11. Test Supplier Discovery via Google Places
-    disc_resp = client.get("/api/supplier-discovery/search?query=Bearings&location=Delhi", headers=headers_a)
-    assert disc_resp.status_code == 200
-    disc_data = disc_resp.json()
-    assert len(disc_data["results"]) > 0
-
-    # Add discovered supplier to My Suppliers
-    first_disc = disc_data["results"][0]
-    add_supp = client.post("/api/supplier-discovery/add-to-suppliers", json=first_disc, headers=headers_a)
-    assert add_supp.status_code == 200
-    # Duplicate prevention test
-    add_again = client.post("/api/supplier-discovery/add-to-suppliers", json=first_disc, headers=headers_a)
-    assert add_again.json()["status"] == "already_exists"
-
-    # 12. Test Dashboard Analytics
+    # 11. Test Dashboard Analytics
     dash_resp = client.get("/api/analytics/dashboard", headers=headers_a)
     assert dash_resp.status_code == 200
     dash_data = dash_resp.json()

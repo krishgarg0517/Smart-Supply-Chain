@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   LayoutDashboard, Package, Boxes, ShoppingCart, TrendingUp,
-  Compass, Users, Scale, FileText, Cpu, ShoppingBag, Sliders,
+  Users, Scale, FileText, Cpu, ShoppingBag, Sliders,
   BarChart3, Bell, Settings
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -17,7 +17,6 @@ const NAV_ITEMS = [
   { id: 'purchase-orders', label: 'Purchase Orders', icon: ShoppingBag, section: 'Procurement' },
   { id: 'rfq', label: 'RFQ Management', icon: FileText, section: 'Procurement' },
   { id: 'suppliers', label: 'My Suppliers', icon: Users, section: 'Suppliers' },
-  { id: 'supplier-discovery', label: 'Discover Places', icon: Compass, section: 'Suppliers' },
   { id: 'supplier-compare', label: 'Compare Suppliers', icon: Scale, section: 'Suppliers' },
   { id: 'analytics', label: 'Analytics & Reports', icon: BarChart3, section: 'System' },
   { id: 'notifications', label: 'Notifications', icon: Bell, section: 'System' },

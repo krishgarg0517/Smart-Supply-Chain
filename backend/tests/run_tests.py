@@ -165,29 +165,7 @@ async def run_all_tests():
         assert map_p.status_code == 200
         print("✓ Test 12: Manual supplier creation & product mapping passed", flush=True)
 
-        # Test 13: Google Places Supplier Discovery & Duplicate Protection
-        disc = await client.get("/api/supplier-discovery/search?query=Electronics&location=Delhi", headers=headers_a)
-        assert disc.status_code == 200
-        results = disc.json()["results"]
-        assert len(results) > 0
-
-        # Add to My Suppliers
-        first_p = results[0]
-        payload_disc = {
-            "place_id": first_p.get("place_id"),
-            "name": first_p.get("name"),
-            "formatted_address": first_p.get("formatted_address", ""),
-            "city": first_p.get("city", "Delhi"),
-            "rating": first_p.get("rating", 4.5),
-            "user_ratings_total": first_p.get("user_ratings_total", 0)
-        }
-        add_d = await client.post("/api/supplier-discovery/add-to-suppliers", json=payload_disc, headers=headers_a)
-        assert add_d.status_code == 200
-        add_again = await client.post("/api/supplier-discovery/add-to-suppliers", json=payload_disc, headers=headers_a)
-        assert add_again.json()["status"] == "already_exists"
-        print("✓ Test 13: Google Places supplier discovery & duplicate prevention passed", flush=True)
-
-        # Test 14: Supplier Comparison & Scoring Badges
+        # Test 13: Supplier Comparison & Scoring Badges
         compare = await client.get(f"/api/suppliers/compare/{prod_id}", headers=headers_a)
         assert compare.status_code == 200
         cand = compare.json()["candidates"]
