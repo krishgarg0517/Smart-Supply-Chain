@@ -1,6 +1,11 @@
 import axios from 'axios';
 
-export const API_BASE = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
+let rawBase = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
+if (rawBase && !rawBase.startsWith('http://') && !rawBase.startsWith('https://')) {
+  rawBase = `https://${rawBase}`;
+}
+
+export const API_BASE = rawBase;
 export const WS_BASE = API_BASE.replace(/^http/, 'ws');
 
 const api = axios.create({
