@@ -5,12 +5,18 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
+    container_name: supplyai_backend
+    restart: unless-stopped
     ports:
       - "8000:8000"
     environment:
       - DATABASE_URL=sqlite:///./supplyai.db
       - SECRET_KEY=supplyai-production-docker-secret-key-2026
-      - GOOGLE_PLACES_API_KEY=${GOOGLE_PLACES_API_KEY:-}
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - SMTP_FROM=${SMTP_FROM:-procurement@supplyai.internal}
     volumes:
       - ./data:/app/data
       - ./supplyai.db:/app/supplyai.db
@@ -19,6 +25,10 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=http://localhost:8000
+    container_name: supplyai_frontend
+    restart: unless-stopped
     ports:
       - "5173:80"
     depends_on:

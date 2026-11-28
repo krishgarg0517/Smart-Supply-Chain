@@ -21,6 +21,7 @@ import { RFQPage } from './pages/RFQPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { NotificationsPage } from './pages/NotificationsPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { WS_BASE } from './api';
 
 function MainApp() {
   const { user, business, loading } = useAuth();
@@ -33,7 +34,7 @@ function MainApp() {
 
     let ws = null;
     try {
-      ws = new WebSocket(`ws://127.0.0.1:8000/ws/${business.id}`);
+      ws = new WebSocket(`${WS_BASE}/ws/${business.id}`);
 
       ws.onmessage = (event) => {
         try {
