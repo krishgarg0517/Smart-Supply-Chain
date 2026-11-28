@@ -1,5 +1,5 @@
 services:
-  # Backend FastAPI Web Service
+  # Backend FastAPI Web Service on Render (Free Tier)
   - type: web
     name: supplyai-backend
     runtime: python
@@ -14,22 +14,3 @@ services:
         generateValue: true
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
         value: 10080
-
-  # Frontend React Static Site
-  - type: web
-    name: supplyai-frontend
-    runtime: static
-    region: oregon
-    plan: free
-    buildCommand: cd frontend && npm install && npm run build
-    staticPublishPath: ./frontend/dist
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
-    envVars:
-      - key: VITE_API_URL
-        fromService:
-          type: web
-          name: supplyai-backend
-          property: host
