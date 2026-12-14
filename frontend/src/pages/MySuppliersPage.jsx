@@ -239,11 +239,6 @@ export const MySuppliersPage = () => {
                 <span className="badge" style={{ background: '#f1f5f9', color: 'var(--slate-700)' }}>
                   {s.products_count || 0} Products Mapped
                 </span>
-                {s.google_place_id && (
-                  <span className="badge" style={{ background: '#eff6ff', color: 'var(--primary)' }}>
-                    Google Places Verified
-                  </span>
-                )}
               </div>
             </div>
 

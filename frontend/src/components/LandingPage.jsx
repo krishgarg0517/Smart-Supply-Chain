@@ -188,7 +188,7 @@ export const LandingPage = () => {
         }}>
           Built for retail stores, electronics distributors, clothing wholesalers, and warehouses.
           Predict customer demand using machine learning, prevent stockouts before they happen,
-          and discover verified suppliers via Google Places.
+          and compare multi-supplier quotes &amp; lead times.
         </p>
 
         <div style={{ display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'wrap' }}>

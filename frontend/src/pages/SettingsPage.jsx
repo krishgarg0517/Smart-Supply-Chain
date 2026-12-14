@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Building, Settings as SettingsIcon, Plus, Save, Key,
+  Building, Settings as SettingsIcon, Plus, Save,
   Mail, ShieldCheck, CheckCircle2
 } from 'lucide-react';
 import { businessAPI } from '../api';
@@ -204,30 +204,15 @@ export const SettingsPage = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <div className="content-card">
             <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Key size={18} color="var(--primary)" /> Google Places API
-            </h3>
-            <p style={{ fontSize: 13, color: 'var(--slate-600)', lineHeight: 1.5, marginBottom: 12 }}>
-              To search live Google Maps / Places API records globally, add your key to <code>.env</code>:
-            </p>
-            <div style={{ background: 'var(--slate-900)', color: '#38bdf8', padding: 10, borderRadius: 6, fontSize: 12, fontFamily: 'var(--font-mono)' }}>
-              GOOGLE_PLACES_API_KEY=AIzaSy...
-            </div>
-            <p style={{ fontSize: 12, color: 'var(--slate-500)', marginTop: 8 }}>
-              When left blank, SupplyAI automatically serves an authentic regional wholesale directory for sandbox testing.
-            </p>
-          </div>
-
-          <div className="content-card">
-            <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
               <Mail size={18} color="var(--primary)" /> SMTP RFQ Email Settings
             </h3>
             <p style={{ fontSize: 13, color: 'var(--slate-600)', lineHeight: 1.5, marginBottom: 12 }}>
               For automatic email dispatch of RFQs to suppliers, set in <code>.env</code>:
             </p>
             <div style={{ background: 'var(--slate-900)', color: '#a7f3d0', padding: 10, borderRadius: 6, fontSize: 12, fontFamily: 'var(--font-mono)' }}>
-              SMTP_HOST=smtp.mailgun.org<br/>
-              SMTP_PORT=587<br/>
-              SMTP_USER=postmaster@...<br/>
+              SMTP_HOST=smtp.mailgun.org<br />
+              SMTP_PORT=587<br />
+              SMTP_USER=postmaster@...<br />
               SMTP_PASSWORD=...
             </div>
           </div>
