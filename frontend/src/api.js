@@ -127,8 +127,8 @@ export const simulatorAPI = {
 
 export const analyticsAPI = {
   getDashboard: () => api.get('/api/analytics/dashboard'),
-  exportInventoryCSV: () => `${API_BASE}/api/analytics/export/inventory`,
-  exportSalesCSV: () => `${API_BASE}/api/analytics/export/sales`,
+  exportInventoryCSV: () => api.get('/api/analytics/export/inventory', { responseType: 'blob' }),
+  exportSalesCSV: () => api.get('/api/analytics/export/sales', { responseType: 'blob' }),
 };
 
 export const notificationsAPI = {

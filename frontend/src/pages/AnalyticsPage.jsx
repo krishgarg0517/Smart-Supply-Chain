@@ -32,6 +32,25 @@ export const AnalyticsPage = () => {
 
   const currency = business?.currency || 'INR';
 
+  const handleExportCSV = async (type) => {
+    try {
+      const res = type === 'inventory'
+        ? await analyticsAPI.exportInventoryCSV()
+        : await analyticsAPI.exportSalesCSV();
+      const blob = new Blob([res.data], { type: 'text/csv;charset=utf-8;' });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', type === 'inventory' ? 'inventory_report.csv' : 'sales_report.csv');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (e) {
+      alert('Failed to export CSV: ' + (e.response?.data?.detail || e.message));
+    }
+  };
+
   const COLORS = ['#2563eb', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4'];
 
   return (
@@ -42,20 +61,20 @@ export const AnalyticsPage = () => {
           <p>Comprehensive category performance, revenue velocity and one-click data exports</p>
         </div>
         <div className="page-actions">
-          <a
-            href={analyticsAPI.exportInventoryCSV()}
-            download
+          <button
+            type="button"
+            onClick={() => handleExportCSV('inventory')}
             className="btn-secondary"
           >
             <Download size={15} /> Export Inventory CSV
-          </a>
-          <a
-            href={analyticsAPI.exportSalesCSV()}
-            download
+          </button>
+          <button
+            type="button"
+            onClick={() => handleExportCSV('sales')}
             className="btn-secondary"
           >
             <FileSpreadsheet size={15} /> Export Sales CSV
-          </a>
+          </button>
         </div>
       </div>
 
